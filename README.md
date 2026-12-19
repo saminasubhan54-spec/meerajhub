@@ -1,99 +1,103 @@
-# Dawn
+# Meeraj Store
 
-[![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)
+The standalone storefront uses Python's built-in HTTP server and a local SQLite database. It
+does not require Shopify or third-party Python packages.
 
-[Getting started](#getting-started) |
-[Staying up to date with Dawn changes](#staying-up-to-date-with-dawn-changes) |
-[Developer tools](#developer-tools) |
-[Contributing](#contributing) |
-[Code of conduct](#code-of-conduct) |
-[Theme Store submission](#theme-store-submission) |
-[License](#license)
+## Run the store
 
-Dawn represents a HTML-first, JavaScript-only-as-needed approach to theme development. It's Shopify's first source available theme with performance, flexibility, and [Online Store 2.0 features](https://www.shopify.com/partners/blog/shopify-online-store) built-in and acts as a reference for building Shopify themes.
+1. Open this project folder in VS Code.
+2. Open **Terminal → New Terminal**.
+3. Run the setup script:
 
-* **Web-native in its purest form:** Themes run on the [evergreen web](https://www.w3.org/2001/tag/doc/evergreen-web/). We leverage the latest web browsers to their fullest, while maintaining support for the older ones through progressive enhancement—not polyfills.
-* **Lean, fast, and reliable:** Functionality and design defaults to “no” until it meets this requirement. Code ships on quality. Themes must be built with purpose. They shouldn’t support each and every feature in Shopify.
-* **Server-rendered:** HTML must be rendered by Shopify servers using Liquid. Business logic and platform primitives such as translations and money formatting don’t belong on the client. Async and on-demand rendering of parts of the page is OK, but we do it sparingly as a progressive enhancement.
-* **Functional, not pixel-perfect:** The Web doesn’t require each page to be rendered pixel-perfect by each browser engine. Using semantic markup, progressive enhancement, and clever design, we ensure that themes remain functional regardless of the browser.
+   ```powershell
+   .\run-store.ps1
+   ```
 
-You can find a more detailed version of our theme code principles in the [contribution guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md#theme-code-principles).
+4. For email notifications, enter a Gmail **App Password** when prompted. Press Enter to skip
+   email setup for now; orders will still save.
+5. Open the URL printed in the terminal (normally `http://127.0.0.1:8000`). If that port is in
+   use, the server selects the next available local port. Keep the terminal open while using it.
 
-## Getting started
-We recommend using Dawn as a starting point for theme development. [Learn more on Shopify.dev](https://shopify.dev/themes/getting-started/create).
+The local SQLite database is created automatically and needs no database username or password.
+Do not open the `.html` file directly; use the local URL printed by the running store server.
 
-> If you're building a theme for the Shopify Theme Store, then you can use Dawn as a starting point. However, the theme that you submit needs to be [substantively different from Dawn](https://shopify.dev/themes/store/requirements#uniqueness) so that it provides added value for merchants. Learn about the [ways that you can use Dawn](https://shopify.dev/themes/tools/dawn#ways-to-use-dawn).
+On the first run, the app creates `data/meeraj.sqlite3` and seeds:
 
-Please note that the main branch may include code for features not yet released. The "stable" version of Dawn is available in the theme store.
+| Product | Price |
+| --- | ---: |
+| Comb | Rs. 1,100 |
+| Perfume Oil | Rs. 950 |
+| Perfume | Rs. 3,050 |
+| Cream | Rs. 950 |
+| Natural Loofah Bath Sponge | Rs. 450 |
 
-## Staying up to date with Dawn changes
+These are the prices supplied by Meeraj. Stock starts as **untracked** because quantities have
+not been provided. The database is local and excluded from Git. The server binds to
+`127.0.0.1`; this setup is not publicly available to customers online.
+When an existing database starts, missing products are added and the legacy Comb price is updated
+from Rs. 1,099 to Rs. 1,100; saved orders and other customized prices are preserved.
 
-Say you're building a new theme off Dawn but you still want to be able to pull in the latest changes, you can add a remote `upstream` pointing to this Dawn repository.
+## Use the existing MySQL database
 
-1. Navigate to your local theme folder.
-2. Verify the list of remotes and validate that you have both an `origin` and `upstream`:
-```sh
-git remote -v
-```
-3. If you don't see an `upstream`, you can add one that points to Shopify's Dawn repository:
-```sh
-git remote add upstream https://github.com/Shopify/dawn.git
-```
-4. Pull in the latest Dawn changes into your repository:
-```sh
-git fetch upstream
-git pull upstream main
-```
+The store defaults to SQLite. To save new products and orders in the existing local MySQL
+database instead, install the optional driver:
 
-## Developer tools
-
-There are a number of really useful tools that the Shopify Themes team uses during development. Dawn is already set up to work with these tools.
-
-### Shopify CLI
-
-[Shopify CLI](https://github.com/Shopify/shopify-cli) helps you build Shopify themes faster and is used to automate and enhance your local development workflow. It comes bundled with a suite of commands for developing Shopify themes—everything from working with themes on a Shopify store (e.g. creating, publishing, deleting themes) or launching a development server for local theme development.
-
-You can follow this [quick start guide for theme developers](https://shopify.dev/docs/themes/tools/cli) to get started.
-
-### Theme Check
-
-We recommend using [Theme Check](https://github.com/shopify/theme-check) as a way to validate and lint your Shopify themes.
-
-We've added Theme Check to Dawn's [list of VS Code extensions](/.vscode/extensions.json) so if you're using Visual Studio Code as your code editor of choice, you'll be prompted to install the [Theme Check VS Code](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) extension upon opening VS Code after you've forked and cloned Dawn.
-
-You can also run it from a terminal with the following Shopify CLI command:
-
-```bash
-shopify theme check
+```powershell
+python -m pip install -r requirements-mysql.txt
 ```
 
-### Continuous Integration
+Run the MySQL launcher below. It securely prompts locally for your MySQL password and Gmail App
+Password; credentials are not saved in the project. Gmail requires 2-Step Verification and an
+App Password. The site emails new order summaries to `saminasubhan54@gmail.com`.
 
-Dawn uses [GitHub Actions](https://github.com/features/actions) to maintain the quality of the theme. [This is a starting point](https://github.com/Shopify/dawn/blob/main/.github/workflows/ci.yml) and what we suggest to use in order to ensure you're building better themes. Feel free to build off of it!
+```powershell
+.\run-store-mysql.ps1
+```
 
-#### Shopify/lighthouse-ci-action
+On startup, the app creates any missing store tables and seeds missing products without
+overwriting existing prices. The MySQL user needs permission to create tables and read/write
+within `meeraj`. If `STORE_DB_ENGINE` is not set to `mysql`, the app continues using SQLite.
+Existing SQLite orders are left untouched and are not automatically copied to MySQL.
 
-We love fast websites! Which is why we created [Shopify/lighthouse-ci-action](https://github.com/Shopify/lighthouse-ci-action). This runs a series of [Google Lighthouse](https://developers.google.com/web/tools/lighthouse) audits for the home, product and collections pages on a store to ensure code that gets added doesn't degrade storefront performance over time.
+## Orders and customer details
 
-#### Shopify/theme-check-action
+Submitting the cart saves the customer's name, email, phone number, optional city, selected
+products, quantities, and price snapshots in the selected database. Each request starts as
+`pending_confirmation`; it is not a confirmed order. The page then provides a WhatsApp link so
+delivery, payment, availability, and final terms can be agreed directly. After an order is saved,
+the page provides separate prefilled WhatsApp links for both Meeraj numbers; the customer must
+open each link and press Send. The server sends an order summary email to the store email address
+when SMTP is configured.
 
-Dawn runs [Theme Check](#Theme-Check) on every commit via [Shopify/theme-check-action](https://github.com/Shopify/theme-check-action).
+Contact-form enquiries open WhatsApp and are not saved to the order database. The database is
+not encrypted and has no automatic retention period. Keep this computer account private, back up
+the database securely, and delete records when they are no longer needed. Do not expose this
+development server to the public internet.
 
-## Contributing
+## Manage the local catalog and orders
 
-Want to make commerce better for everyone by contributing to Dawn? We'd love your help! Please read our [contributing guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build for Dawn.
+Run these commands from the project folder:
 
-## Code of conduct
+```powershell
+python store_server.py orders
+python store_server.py set-price comb 1100
+python store_server.py set-stock comb 10
+python store_server.py confirm-order 1
+python store_server.py cancel-order 1
+python store_server.py delete-order 1
+```
 
-All developers who wish to contribute through code or issues, please first read our [Code of Conduct](https://github.com/Shopify/dawn/blob/main/.github/CODE_OF_CONDUCT.md).
+Product IDs: `comb`, `oil`, `perfume`, `cream`, `loofah`. Update each stock quantity before
+relying on inventory checks. Stock is deducted only when a pending request is confirmed. `orders` displays customer
+contact details in the local terminal. Cancel a pending request before deleting it;
+`delete-order` also removes that customer's record if they have no other orders. Confirmed
+orders cannot be deleted from the order history.
 
-## Theme Store submission
+To change the default prices, use `set-price` with a product ID and whole-number PKR amount.
+Database initialization preserves any prices you have already changed.
 
-The [Shopify Theme Store](https://themes.shopify.com/) is the place where Shopify merchants find the themes that they'll use to showcase and support their business. As a theme partner, you can create themes for the Shopify Theme Store and reach an international audience of an ever-growing number of entrepreneurs.
+## Tests
 
-Ensure that you follow the list of [theme store requirements](https://shopify.dev/themes/store/requirements) if you're interested in becoming a [Shopify Theme Partner](https://themes.shopify.com/services/themes/guidelines) and building themes for the Shopify platform.
-
-## License
-
-Copyright (c) 2021-present Shopify Inc. See [LICENSE](/LICENSE.md) for further details.
+```powershell
+python -m unittest discover -s tests -v
+```
