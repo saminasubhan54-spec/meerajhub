@@ -20,6 +20,7 @@ const PRODUCT_CATEGORIES = {
   skin: 'Skin Care',
   bath: 'Bath & Body',
 };
+let cartSyncQueue = Promise.resolve();
 const FALLBACK_PRODUCTS = [
   { id: 'comb', name: 'Comb', category: 'hair', price_pkr: 1100, stock: null },
   { id: 'oil', name: 'Hair Oil', category: 'hair', price_pkr: 950, stock: null },
@@ -286,6 +287,69 @@ function saveCart() {
   } catch (error) {
     console.error('Could not save the cart in this browser.', error);
     showToast('Cart changes will not persist after leaving this page.');
+  }
+  if (apiReady) {
+    cartSyncQueue = cartSyncQueue.then(syncCartSnapshot).catch((error) => {
+      console.warn('Could not sync the cart with MongoDB.', error);
+    });
+  }
+}
+
+async function syncCartSnapshot() {
+  const response = await fetch('/api/cart', { headers: { Accept: 'application/json' } });
+  const data = await response.json();
+  if (!response.ok || !Array.isArray(data.items)) throw new Error(data.error || 'Cart API unavailable.');
+  const remote = new Map();
+  for (const item of data.items) {
+    const product = item.product;
+    const id = product?.legacyId || product?.slug;
+    if (PRODUCT_IDS.includes(id) && Number.isInteger(item.quantity) && item.quantity > 0) {
+      remote.set(id, item.quantity);
+    }
+  }
+  const desired = new Map(cart);
+  for (const [id, quantity] of remote) {
+    const target = desired.get(id);
+    if (target === undefined) {
+      await fetch(`/api/cart?productId=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    } else if (target !== quantity) {
+      await fetch('/api/cart', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: id, quantity: target }),
+      });
+    }
+  }
+  for (const [id, quantity] of desired) {
+    if (!remote.has(id)) {
+      await fetch('/api/cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: id, quantity }),
+      });
+    }
+  }
+}
+
+async function loadMongoCart() {
+  const response = await fetch('/api/cart', { headers: { Accept: 'application/json' } });
+  const data = await response.json();
+  if (!response.ok || !Array.isArray(data.items)) throw new Error(data.error || 'Cart API unavailable.');
+  const remote = new Map();
+  for (const item of data.items) {
+    const id = item.product?.legacyId || item.product?.slug;
+    if (PRODUCT_IDS.includes(id) && Number.isInteger(item.quantity) && item.quantity > 0) {
+      remote.set(id, Math.min(99, item.quantity));
+    }
+  }
+  if (remote.size) {
+    cart.clear();
+    for (const [id, quantity] of remote) cart.set(id, quantity);
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.from(cart.entries())));
+    } catch {}
+  } else if (cart.size) {
+    await syncCartSnapshot();
   }
 }
 
@@ -970,6 +1034,11 @@ async function initializeStore() {
   loadSavedCart();
   try {
     await loadCatalog();
+    try {
+      await loadMongoCart();
+    } catch (error) {
+      console.warn('Could not load the MongoDB cart; keeping the saved browser cart.', error);
+    }
   } catch (error) {
     console.warn('Could not reach Meeraj store API; using built-in catalog fallback.', error);
     for (const record of FALLBACK_PRODUCTS) {

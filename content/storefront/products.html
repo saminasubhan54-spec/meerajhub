@@ -1,0 +1,604 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Browse Comb, Hair Oil, Perfume, Cream, and Natural Loofah Bath Sponge from Meeraj."
+    >
+    <title>Products â€” Meeraj Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="store.css?v=10">
+    <script src="store.js?v=11" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement-bar">
+      <p>
+        <span>Pure Everyday Personal Care</span>
+        <span class="announcement-sep" aria-hidden="true">Â·</span>
+        <span>Cash on Delivery Across Pakistan</span>
+        <span class="announcement-sep" aria-hidden="true">Â·</span>
+        <span>Direct WhatsApp Support</span>
+      </p>
+    </div>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="index.html" aria-label="Meeraj store home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-name">meeraj<span>.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="is-active" href="products.html" aria-current="page">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Search products" title="Search products">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="bag-button" type="button" data-open-cart aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="bag-count" data-cart-count>0</span>
+        </button>
+        <button
+          class="menu-toggle"
+          type="button"
+          data-open-menu
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <dialog class="mobile-nav-dialog" data-mobile-nav aria-label="Mobile navigation">
+      <div class="mobile-nav-header">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-name">meeraj<span>.</span></span>
+        </span>
+        <button class="icon-circle-btn" type="button" data-close-menu aria-label="Close menu">Ã—</button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Mobile links">
+        <a href="index.html" data-mobile-link>Home</a>
+        <a class="is-active" href="products.html" aria-current="page" data-mobile-link>Products</a>
+        <a href="about.html" data-mobile-link>About Us</a>
+        <a href="contact.html" data-mobile-link>Contact Us</a>
+      </nav>
+    </dialog>
+
+    <main id="main">
+      <section class="page-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Products</span>
+        </nav>
+        <div class="page-hero-inner">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> All Products</p>
+            <h1>Shop the <em>Meeraj</em> Collection.</h1>
+            <p class="page-hero-lead">
+              Browse Comb, Hair Oil, Perfume, Cream, and Natural Loofah Bath Sponge. Confirm
+              current prices, availability, delivery, and payment details with Meeraj before purchase.
+            </p>
+          </div>
+          <button class="button button-accent" type="button" data-add-all>
+            Add all five to cart +
+          </button>
+        </div>
+      </section>
+
+      <section class="collection section-wrap" aria-labelledby="catalog-title">
+        <div class="section-inner">
+          <h2 class="skip-link" id="catalog-title">Product catalogue</h2>
+
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Filter products by category">
+              <button class="filter-pill is-active" type="button" data-filter="all">All (05)</button>
+              <button class="filter-pill" type="button" data-filter="hair">Hair Care</button>
+              <button class="filter-pill" type="button" data-filter="fragrance">Fragrance</button>
+              <button class="filter-pill" type="button" data-filter="skin">Skin Care</button>
+              <button class="filter-pill" type="button" data-filter="bath">Bath &amp; Body</button>
+            </div>
+            <div class="toolbar-right">
+              <span class="price-note" data-filter-count>Showing 5 of 5 products</span>
+              <select class="sort-select" aria-label="Sort products" data-sort-select>
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" data-product-grid>
+            <article class="product-card" data-product-card="comb" data-product-category="hair" data-price="1100" data-order="1">
+              <div class="product-art product-art-comb">
+                <span class="product-badge">Daily Care</span>
+                <span class="product-stock">In Stock</span>
+                <img src="images/comb.jpg" alt="Meeraj comb product photo" loading="lazy">
+                <button class="quick-view-pill" type="button" data-open-product="comb">Quick View</button>
+              </div>
+
+              <div class="product-body">
+                <div class="product-top-row">
+                  <p class="product-category">Hair Care</p>
+                  <span class="product-rating">â˜… 4.9 <span>(38)</span></span>
+                </div>
+                <h3 class="product-title">Artisan Wide-Tooth Comb</h3>
+                <p class="product-excerpt">
+                  Anti-static wide-tooth comb shaped for gentle detangling without pulling or breakage.
+                </p>
+
+                <div class="variant-row" aria-label="Choose finish">
+                  <button class="variant-chip is-selected" type="button" data-variant-idx="0">Walnut Finish</button>
+                  <button class="variant-chip" type="button" data-variant-idx="1">Amber Tortoise</button>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-current" data-card-price>Rs. 1,100</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button class="product-action" type="button" data-add-product="comb">
+                  Add to Cart <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card="oil" data-product-category="hair" data-price="950" data-order="2">
+              <div class="product-art product-art-oil">
+                <svg viewBox="0 0 260 220" role="img" aria-label="Hair Oil bottle">
+                  <ellipse cx="130" cy="181" rx="43" ry="8" fill="#6b5239" fill-opacity="0.14" />
+                  <rect x="108" y="46" width="44" height="22" rx="5" fill="#3b2a1e" />
+                  <rect x="115" y="65" width="30" height="11" rx="3" fill="#bd873f" />
+                  <rect x="91" y="76" width="78" height="91" rx="15" fill="#d8a34d" stroke="#996437" stroke-width="3" />
+                  <path d="M101 88h11v65h-11z" fill="#fff5df" opacity="0.42" />
+                  <rect x="101" y="105" width="58" height="42" rx="4" fill="#fff7e9" stroke="#b57e46" stroke-width="1.5" />
+                  <text x="130" y="123" text-anchor="middle" fill="#33271d" font-family="Georgia, serif" font-size="9" letter-spacing="2">MEERAJ</text>
+                  <line x1="113" y1="129" x2="147" y2="129" stroke="#c28d45" stroke-width="1" />
+                  <text x="130" y="140" text-anchor="middle" fill="#6f4a27" font-family="sans-serif" font-size="6.2" letter-spacing="1.2">HAIR OIL</text>
+                </svg>
+                <button class="quick-view-pill" type="button" data-open-product="oil">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <p class="product-category">Hair Care</p>
+                </div>
+                <h3 class="product-title">Hair Oil</h3>
+                <p class="product-excerpt">Nourishing hair oil for your everyday hair care routine.</p>
+                <div class="price-row">
+                  <span class="price-current" data-card-price>Rs. 950</span>
+                </div>
+              </div>
+              <div class="product-actions">
+                <button class="product-action" type="button" data-add-product="oil">
+                  Add to Cart <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card="perfume" data-product-category="fragrance" data-price="3050" data-order="3">
+              <div class="product-art product-art-perfume">
+                <span class="product-badge is-accent">Best Seller</span>
+                <span class="product-stock">In Stock</span>
+                <svg viewBox="0 0 260 220" role="img" aria-label="Meeraj Perfume">
+                  <defs>
+                    <linearGradient id="perfumeCapProd" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#14332a" />
+                      <stop offset="50%" stop-color="#225748" />
+                      <stop offset="100%" stop-color="#112b24" />
+                    </linearGradient>
+                    <linearGradient id="perfumeBrassProd" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#9c7946" />
+                      <stop offset="50%" stop-color="#e5cb98" />
+                      <stop offset="100%" stop-color="#a5814c" />
+                    </linearGradient>
+                    <linearGradient id="perfumeGlassProd" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fffef9" stop-opacity="0.88" />
+                      <stop offset="55%" stop-color="#dfcba4" stop-opacity="0.58" />
+                      <stop offset="100%" stop-color="#b4925e" stop-opacity="0.65" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="130" cy="186" rx="56" ry="9" fill="#293d31" fill-opacity="0.18" />
+                  <g transform="translate(76 24)">
+                    <rect x="35" y="0" width="38" height="32" rx="4" fill="url(#perfumeCapProd)" />
+                    <rect x="40" y="32" width="28" height="10" fill="url(#perfumeBrassProd)" />
+                    <rect x="8" y="42" width="92" height="118" rx="11" fill="url(#perfumeGlassProd)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" />
+                    <rect x="15" y="60" width="78" height="92" rx="7" fill="#c39d62" fill-opacity="0.3" />
+                    <rect x="17" y="49" width="10" height="102" rx="5" fill="#ffffff" fill-opacity="0.45" />
+                    <rect x="27" y="76" width="54" height="58" rx="2" fill="#faf7f0" stroke="#c8a875" stroke-width="0.9" />
+                    <text x="54" y="99" text-anchor="middle" fill="#16181a" font-family="Georgia, serif" font-size="9" letter-spacing="2">MEERAJ</text>
+                    <line x1="39" y1="106" x2="69" y2="106" stroke="#c8a875" stroke-width="0.8" />
+                    <text x="54" y="118" text-anchor="middle" fill="#5e646b" font-family="sans-serif" font-size="6.2" letter-spacing="1.4">PARFUM</text>
+                  </g>
+                </svg>
+                <button class="quick-view-pill" type="button" data-open-product="perfume">Quick View</button>
+              </div>
+
+              <div class="product-body">
+                <div class="product-top-row">
+                  <p class="product-category">Fragrance</p>
+                  <span class="product-rating">â˜… 5.0 <span>(64)</span></span>
+                </div>
+                <h3 class="product-title">Perfume</h3>
+                <p class="product-excerpt">
+                  Warm golden amber, white cedarwood, and soft botanicals for lasting all-day presence.
+                </p>
+
+                <div class="variant-row" aria-label="Choose bottle size">
+                  <button class="variant-chip is-selected" type="button" data-variant-idx="0">50 ml</button>
+                  <button class="variant-chip" type="button" data-variant-idx="1">100 ml</button>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-current" data-card-price>Rs. 3,050</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button class="product-action" type="button" data-add-product="perfume">
+                  Add to Cart <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card="cream" data-product-category="skin" data-price="950" data-order="4">
+              <div class="product-art product-art-cream">
+                <span class="product-badge">Hydration</span>
+                <span class="product-stock">In Stock</span>
+                <svg viewBox="0 0 260 220" role="img" aria-label="Meeraj Nourishing Daily Cream">
+                  <defs>
+                    <linearGradient id="jarLidProd" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#9e7b47" />
+                      <stop offset="48%" stop-color="#e3ca97" />
+                      <stop offset="100%" stop-color="#a5814b" />
+                    </linearGradient>
+                    <linearGradient id="jarBodyProd" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="60%" stop-color="#f2ede3" />
+                      <stop offset="100%" stop-color="#dfd5c3" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="130" cy="180" rx="64" ry="10" fill="#6b5239" fill-opacity="0.16" />
+                  <g transform="translate(65 62)">
+                    <rect x="8" y="0" width="114" height="22" rx="5" fill="url(#jarLidProd)" />
+                    <rect x="14" y="4" width="102" height="5" rx="2.5" fill="#fffdf7" fill-opacity="0.3" />
+                    <path d="M12 22h106l6 78c0 8-6 14-14 14H20c-8 0-14-6-14-14l6-78z" fill="url(#jarBodyProd)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.3" />
+                    <rect x="29" y="46" width="72" height="44" rx="2" fill="#ffffff" stroke="#16181a" stroke-opacity="0.12" stroke-width="0.9" />
+                    <text x="65" y="65" text-anchor="middle" fill="#16181a" font-family="Georgia, serif" font-size="9" letter-spacing="2">MEERAJ</text>
+                    <line x1="48" y1="71" x2="82" y2="71" stroke="#b48a5a" stroke-width="0.8" />
+                    <text x="65" y="81" text-anchor="middle" fill="#5e646b" font-family="sans-serif" font-size="6.2" letter-spacing="1.4">CREAM</text>
+                  </g>
+                </svg>
+                <button class="quick-view-pill" type="button" data-open-product="cream">Quick View</button>
+              </div>
+
+              <div class="product-body">
+                <div class="product-top-row">
+                  <p class="product-category">Skin Care</p>
+                  <span class="product-rating">â˜… 4.9 <span>(47)</span></span>
+                </div>
+                <h3 class="product-title">Nourishing Daily Cream</h3>
+                <p class="product-excerpt">
+                  Velvet, fast-absorbing moisture formulated to soothe dry skin with a clean satin finish.
+                </p>
+
+                <div class="variant-row" aria-label="Choose jar size">
+                  <button class="variant-chip is-selected" type="button" data-variant-idx="0">100 g Jar</button>
+                  <button class="variant-chip" type="button" data-variant-idx="1">200 g Jar</button>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-current" data-card-price>Rs. 950</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button class="product-action" type="button" data-add-product="cream">
+                  Add to Cart <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card="loofah" data-product-category="bath" data-price="450" data-order="5">
+              <div class="product-art product-art-loofah">
+                <img src="images/loofah.jpg" alt="Meeraj natural loofah bath sponge product photo" loading="lazy">
+                <button class="quick-view-pill" type="button" data-open-product="loofah">Quick View</button>
+              </div>
+
+              <div class="product-body">
+                <div class="product-top-row">
+                  <p class="product-category">Bath &amp; Body</p>
+                </div>
+                <h3 class="product-title">Natural Loofah Bath Sponge</h3>
+                <p class="product-excerpt">Natural-fibre sponge for your everyday bath and body routine.</p>
+                <div class="price-row">
+                  <span class="price-current" data-card-price>Rs. 450</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button class="product-action" type="button" data-add-product="loofah">
+                  Add to Cart <span>+</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section section-wrap" aria-labelledby="products-faq-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Shipping &amp; Payment</p>
+              <h2 id="products-faq-title">Store <em>Policies.</em></h2>
+            </div>
+            <a class="button button-outline" href="contact.html">Need Help? â†’</a>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>How does delivery work?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Orders above Rs. 5,000 qualify for Free Nationwide Delivery. Standard delivery is Rs. 250
+                and arrives within 2â€“4 working days across major cities.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>How do I pay for my order?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Select either Cash on Delivery (COD) or Bank Transfer / Easypaisa inside your cart
+                before clicking "Order Now".
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand brand-footer" href="index.html" aria-label="Meeraj home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-name">meeraj<span>.</span></span>
+          </a>
+          <p class="footer-tagline">
+            A modern personal care store offering Comb, Hair Oil, Perfume, Cream, and Natural Loofah Bath Sponge.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">Store</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">Categories</p>
+          <ul>
+            <li><a href="products.html">Hair Care (Comb)</a></li>
+            <li><a href="products.html">Hair Care (Hair Oil)</a></li>
+            <li><a href="products.html">Fragrance (Perfume)</a></li>
+            <li><a href="products.html">Skin Care (Cream)</a></li>
+            <li><a href="products.html">Bath &amp; Body (Loofah)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">Policies</p>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="refund-policy.html">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">Customer Care</p>
+          <ul>
+            <li>
+              <a
+                href="https://wa.me/923121400272?text=Assalam-o-alaikum%20Meeraj%2C%20I%27d%20like%20help%20with%20an%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +92 312 1400272 â†—
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/923333333985?text=Assalam-o-alaikum%20Meeraj%2C%20I%27d%20like%20help%20with%20an%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +92 333 3333985 â†—
+              </a>
+            </li>
+            <li><a href="mailto:saminasubhan54@gmail.com">saminasubhan54@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Prices, delivery, and payment details are confirmed directly with Meeraj.</p>
+        <span class="footer-copyright">Â© <span data-current-year></span> MEERAJ. All rights reserved.</span>
+        <nav class="footer-legal-links" aria-label="Policies">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="search-dialog" data-search-dialog aria-label="Search store products">
+      <div class="search-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" placeholder="Search Meeraj products..." data-search-input>
+        <button class="icon-circle-btn" type="button" data-close-search aria-label="Close search">Ã—</button>
+      </div>
+      <div class="search-results" data-search-results></div>
+    </dialog>
+
+    <dialog class="product-dialog" data-product-dialog aria-labelledby="product-modal-title">
+      <button class="icon-circle-btn product-dialog-close" type="button" data-close-product aria-label="Close product details">Ã—</button>
+      <div class="product-dialog-layout">
+        <div class="product-dialog-visual" data-modal-visual></div>
+        <div class="product-dialog-body">
+          <p class="eyebrow" data-modal-eyebrow>MEERAJ Â· HAIR CARE</p>
+          <h2 id="product-modal-title" data-modal-title>Artisan Wide-Tooth Comb</h2>
+          <div class="modal-price-line">
+            <span class="modal-price" data-modal-price>Rs. 1,100</span>
+            <span class="modal-compare" data-modal-compare hidden></span>
+          </div>
+          <div class="variant-row" data-modal-variants></div>
+          <p class="modal-description" data-modal-description></p>
+
+          <div class="modal-details-block">
+            <p class="modal-subhead">Key Benefits</p>
+            <ul class="modal-highlights" data-modal-highlights></ul>
+          </div>
+
+          <div class="modal-details-block">
+            <p class="modal-subhead">How to Use</p>
+            <p class="modal-ritual" data-modal-ritual></p>
+          </div>
+
+          <div class="modal-actions">
+            <div class="quantity-controls" aria-label="Choose quantity">
+              <button type="button" data-modal-qty-dec aria-label="Decrease quantity">âˆ’</button>
+              <span data-modal-qty>1</span>
+              <button type="button" data-modal-qty-inc aria-label="Increase quantity">+</button>
+            </div>
+            <button class="button button-dark modal-add-btn" type="button" data-modal-add>
+              Add to Cart +
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="cart-dialog" data-cart-dialog aria-labelledby="cart-title">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Shopping Cart</p>
+          <h2 id="cart-title">Your Cart <span data-dialog-count>(0)</span></h2>
+        </div>
+        <button class="icon-circle-btn" type="button" data-close-cart aria-label="Close cart">Ã—</button>
+      </div>
+
+      <div class="shipping-bar" data-shipping-bar hidden>
+        <p data-shipping-message>Add Rs. 5,000 more to unlock Free Delivery</p>
+        <div class="shipping-track">
+          <div class="shipping-fill" data-shipping-fill></div>
+        </div>
+      </div>
+
+      <div class="cart-items" data-cart-items></div>
+
+      <div class="cart-empty" data-cart-empty>
+        <p>Your cart is empty.</p>
+        <span class="cart-empty-sub">Add Comb, Hair Oil, Perfume, Cream, or Loofah Bath Sponge to start your order.</span>
+        <button class="text-button" type="button" data-close-cart>Continue shopping â†’</button>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-totals" data-cart-totals hidden>
+          <div class="total-row">
+            <span>Subtotal</span>
+            <strong data-cart-subtotal>Rs. 0</strong>
+          </div>
+          <div class="total-row">
+            <span>Delivery</span>
+            <span data-cart-shipping>Rs. 250</span>
+          </div>
+          <div class="total-row is-grand">
+            <span>Estimated Total</span>
+            <span data-cart-total>Rs. 0</span>
+          </div>
+        </div>
+
+        <div class="cart-customer-fields" data-cart-fields hidden>
+          <label class="field-group">
+            <span>Your Name</span>
+            <input type="text" placeholder="e.g. Ayesha" data-customer-name maxlength="60">
+          </label>
+          <label class="field-group">
+            <span>City / Address Note</span>
+            <input type="text" placeholder="e.g. DHA Lahore" data-customer-note maxlength="100">
+          </label>
+          <label class="field-group" style="grid-column: 1 / -1;">
+            <span>Payment Method</span>
+            <select data-payment-method>
+              <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+              <option value="Bank Transfer / Easypaisa">Bank Transfer / Easypaisa</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cart-footer-meta">
+          <p class="price-note">Confirmed directly with Meeraj on WhatsApp.</p>
+          <button class="clear-bag-btn" type="button" data-clear-cart hidden>Clear cart</button>
+        </div>
+
+        <button class="button button-accent cart-checkout" type="button" data-send-enquiry disabled>
+          Order Now
+        </button>
+        <p class="cart-disclaimer">No online card charge â€” pay on delivery or transfer after confirmation.</p>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden>
+      <span data-toast-message>Added to cart</span>
+      <button type="button" data-toast-open-cart>View Cart</button>
+    </div>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/923121400272?text=Assalam-o-alaikum%20Meeraj%2C%20I%20would%20like%20help%20with%20an%20order."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Meeraj on WhatsApp"
+      title="Chat with Meeraj on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.5 3.5a11.8 11.8 0 0 0-18 14.2L1 23l5.5-1.4A11.8 11.8 0 1 0 20.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M8.2 6.8c-.3 0-.7.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.7.7.6-.1 1.8-.8 2-1.5.2-.7.2-1.3.1-1.5-.1-.1-.3-.2-.7-.4l-2-.9c-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.3-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.4-.5-.7-.5Z" fill="currentColor"/>
+      </svg>
+      <span class="whatsapp-float-label">WhatsApp</span>
+    </a>
+  </body>
+</html>

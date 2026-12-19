@@ -1,0 +1,10 @@
+import "dotenv/config";
+import { connectDB } from "../lib/db";
+import { User } from "../models";
+const email = process.argv[2]?.toLowerCase();
+if (!email) throw new Error("Usage: npm run admin:promote -- user@example.com");
+await connectDB();
+const user = await User.findOneAndUpdate({ email }, { role: "admin" }, { new: true });
+if (!user) throw new Error(`No registered user found for ${email}`);
+console.log(`Administrator role enabled for ${user.email}`);
+await process.exit(0);

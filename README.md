@@ -1,103 +1,74 @@
-# Meeraj Store
+﻿# Meeraj Store — Next.js migration
 
-The standalone storefront uses Python's built-in HTTP server and a local SQLite database. It
-does not require Shopify or third-party Python packages.
+The Shopify Dawn theme source files remain in `layout/`, `sections/`, `snippets/`, and `templates/` as a reference. The original standalone HTML files are preserved; Next.js serves their page copies from `content/storefront/`, with the existing Meeraj CSS, JavaScript, typography, product art, policies, WhatsApp flow, and responsive layout. Shopify APIs and checkout are not used.
 
-## Run the store
+## Requirements
 
-1. Open this project folder in VS Code.
-2. Open **Terminal → New Terminal**.
-3. Run the setup script:
+- Node.js 20.9 or newer (Node 24 recommended)
+- MongoDB 7+ locally, or a MongoDB Atlas connection string
+- npm
 
-   ```powershell
-   .\run-store.ps1
-   ```
-
-4. For email notifications, enter a Gmail **App Password** when prompted. Press Enter to skip
-   email setup for now; orders will still save.
-5. Open the URL printed in the terminal (normally `http://127.0.0.1:8000`). If that port is in
-   use, the server selects the next available local port. Keep the terminal open while using it.
-
-The local SQLite database is created automatically and needs no database username or password.
-Do not open the `.html` file directly; use the local URL printed by the running store server.
-
-On the first run, the app creates `data/meeraj.sqlite3` and seeds:
-
-| Product | Price |
-| --- | ---: |
-| Comb | Rs. 1,100 |
-| Perfume Oil | Rs. 950 |
-| Perfume | Rs. 3,050 |
-| Cream | Rs. 950 |
-| Natural Loofah Bath Sponge | Rs. 450 |
-
-These are the prices supplied by Meeraj. Stock starts as **untracked** because quantities have
-not been provided. The database is local and excluded from Git. The server binds to
-`127.0.0.1`; this setup is not publicly available to customers online.
-When an existing database starts, missing products are added and the legacy Comb price is updated
-from Rs. 1,099 to Rs. 1,100; saved orders and other customized prices are preserved.
-
-## Use the existing MySQL database
-
-The store defaults to SQLite. To save new products and orders in the existing local MySQL
-database instead, install the optional driver:
+## Setup
 
 ```powershell
-python -m pip install -r requirements-mysql.txt
+npm install
+Copy-Item .env.example .env.local
 ```
 
-Run the MySQL launcher below. It securely prompts locally for your MySQL password and Gmail App
-Password; credentials are not saved in the project. Gmail requires 2-Step Verification and an
-App Password. The site emails new order summaries to `saminasubhan54@gmail.com`.
+Edit `.env.local` and set `MONGODB_URI` and a unique `AUTH_SECRET` (at least 32 random characters). MongoDB local example:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/meeraj
+AUTH_SECRET=replace-with-a-long-random-secret
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+PAYMENT_PROVIDER=mock
+```
+
+Start MongoDB, then migrate the existing SQLite catalog and order history:
 
 ```powershell
-.\run-store-mysql.ps1
+npm run db:migrate
 ```
 
-On startup, the app creates any missing store tables and seeds missing products without
-overwriting existing prices. The MySQL user needs permission to create tables and read/write
-within `meeraj`. If `STORE_DB_ENGINE` is not set to `mysql`, the app continues using SQLite.
-Existing SQLite orders are left untouched and are not automatically copied to MySQL.
+The migration reads `data/meeraj.sqlite3` in read-only mode, imports actual product prices and stock, categories, orders, and order line snapshots, and can be run again safely. Legacy customer contact details are preserved inside their orders. They are not converted to login accounts because the old database has no password hashes. New user accounts can register normally.
 
-## Orders and customer details
-
-Submitting the cart saves the customer's name, email, phone number, optional city, selected
-products, quantities, and price snapshots in the selected database. Each request starts as
-`pending_confirmation`; it is not a confirmed order. The page then provides a WhatsApp link so
-delivery, payment, availability, and final terms can be agreed directly. After an order is saved,
-the page provides separate prefilled WhatsApp links for both Meeraj numbers; the customer must
-open each link and press Send. The server sends an order summary email to the store email address
-when SMTP is configured.
-
-Contact-form enquiries open WhatsApp and are not saved to the order database. The database is
-not encrypted and has no automatic retention period. Keep this computer account private, back up
-the database securely, and delete records when they are no longer needed. Do not expose this
-development server to the public internet.
-
-## Manage the local catalog and orders
-
-Run these commands from the project folder:
+Start the application:
 
 ```powershell
-python store_server.py orders
-python store_server.py set-price comb 1100
-python store_server.py set-stock comb 10
-python store_server.py confirm-order 1
-python store_server.py cancel-order 1
-python store_server.py delete-order 1
+npm run dev
 ```
 
-Product IDs: `comb`, `oil`, `perfume`, `cream`, `loofah`. Update each stock quantity before
-relying on inventory checks. Stock is deducted only when a pending request is confirmed. `orders` displays customer
-contact details in the local terminal. Cancel a pending request before deleting it;
-`delete-order` also removes that customer's record if they have no other orders. Confirmed
-orders cannot be deleted from the order history.
+Open `http://localhost:3000`. The existing `.html` links (including `products.html` and policy pages) route through Next.js, and `/admin` and `/account` provide admin/customer screens.
 
-To change the default prices, use `set-price` with a product ID and whole-number PKR amount.
-Database initialization preserves any prices you have already changed.
+## Administrator access
 
-## Tests
+Register a customer account at `/account`, then grant it administrator access from the project terminal:
 
 ```powershell
-python -m unittest discover -s tests -v
+npm run admin:promote -- your-email@example.com
 ```
+
+Sign in at `/admin`. Admin APIs enforce the signed, HTTP-only session role server-side. Never expose the admin email/password or `AUTH_SECRET` in client code.
+
+## MongoDB collections
+
+Mongoose models create/use `users`, `customers`, `products`, `categories`, `collections`, `orders`, `carts`, `reviews`, `coupons`, `addresses`, `banners`, and `settings`. Schemas use timestamps, references, validation, unique keys, and query indexes. Products, customers, categories, and orders are migrated from the project's SQLite database; review/coupon/banner/settings collections start empty because no such records existed in the source store.
+
+## Features and payment
+
+- Original home, products, about, contact, and legal pages retain the source storefront presentation and browser cart/WhatsApp interaction.
+- Product API supports text search, category, price bounds, and price sorting. MongoDB is the live catalog and order store after migration.
+- Registration/login use bcrypt password hashing and signed HTTP-only JWT cookies. Account endpoints expose profile, addresses, wishlist, and order history.
+- Order requests are validated server-side and store price snapshots and `pending_confirmation` status. The current Meeraj business flow confirms availability, delivery, and payment with the customer on WhatsApp.
+- `PAYMENT_PROVIDER=mock` is a payment-ready placeholder; it does not collect or store card data or claim a payment is captured. Configure a real provider before accepting online payments.
+- Optional Cloudinary keys enable the admin-only signed upload endpoint at `/api/cloudinary/sign`; credentials remain on the server.
+- Admin APIs support overview, product/category/collection CRUD, order status changes, customers, coupons, banners, settings, and review moderation.
+
+## Validation
+
+```powershell
+npm run typecheck
+npm run build
+```
+
+`/api/health` reports whether MongoDB is reachable. A live MongoDB URI is required to test database-backed registration, checkout/order creation, admin actions, and data migration. Keep `.env.local` private and back up MongoDB securely.

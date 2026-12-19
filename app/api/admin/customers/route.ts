@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse}from"next/server";import{connectDB}from"@/lib/db";import{Customer,User}from"@/models";import{requireAdmin,unauthorized}from"@/lib/auth";
+export async function GET(r:NextRequest){if(!await requireAdmin(r))return unauthorized();await connectDB();const[registered,legacy]=await Promise.all([User.find({role:"customer"}).select("-passwordHash").sort({createdAt:-1}).limit(1000).lean(),Customer.find().sort({createdAt:-1}).limit(1000).lean()]);return NextResponse.json({registered,legacy});}

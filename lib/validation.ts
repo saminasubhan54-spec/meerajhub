@@ -1,0 +1,3 @@
+import { z } from "zod";
+export const productSchema = z.object({ id: z.string().min(1).optional(), name: z.string().min(2).max(120), slug: z.string().min(2), description: z.string().max(5000).default(""), categoryKey: z.string().min(1), price_pkr: z.number().int().positive(), stock: z.number().int().nonnegative().nullable().default(null), images: z.array(z.string().url()).default([]), active: z.boolean().default(true) });
+export const orderSchema = z.object({ customer: z.object({ name: z.string().min(2).max(80), email: z.string().email().or(z.literal("")), phone: z.string().min(7).max(25), city: z.string().max(80).optional().default("") }), items: z.array(z.object({ id: z.string(), quantity: z.number().int().min(1).max(99) })).min(1).max(30) });
