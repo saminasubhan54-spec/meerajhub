@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "data" / "meeraj.sqlite3"
 MAX_REQUEST_BYTES = 16_384
-STORE_ADMIN_EMAIL = "saminasubhan54@gmail.com"
+STORE_ADMIN_EMAIL = "meerajhubb@gmail.com"
 PRODUCT_SEED = (
     ("comb", "Comb", "hair", 1100),
     ("oil", "Hair Oil", "hair", 950),

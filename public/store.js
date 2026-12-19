@@ -1,8 +1,8 @@
 const WHATSAPP_NUMBERS = [
-  { number: '923121400272', label: '+92 312 1400272' },
+  { number: '923442457082', label: '03442457082' },
   { number: '923333333985', label: '+92 333 3333985' },
 ];
-const STORE_EMAIL = 'saminasubhan54@gmail.com';
+const STORE_EMAIL = 'meerajhubb@gmail.com';
 const CART_STORAGE_KEY = 'meeraj_store_cart_v3';
 const LEGACY_CART_STORAGE_KEY = 'meeraj_store_cart_v2';
 const LEGACY_CUSTOMER_STORAGE_KEY = 'meeraj_store_customer_v2';
